@@ -1,0 +1,2592 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بيت الشفاء للخدمات الطبية والرعاية الصحية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0077B6;
+            --primary-light: #00B4D8;
+            --primary-dark: #023E8A;
+            --accent: #48CAE4;
+            --white: #FFFFFF;
+            --light-bg: #F0F7FB;
+            --gray-light: #E8EFF3;
+            --gray: #6B7B8D;
+            --dark: #1B2A3D;
+            --success: #25D366;
+            --shadow: 0 4px 20px rgba(0, 119, 182, 0.1);
+            --shadow-hover: 0 8px 40px rgba(0, 119, 182, 0.2);
+            --radius: 16px;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--white);
+            color: var(--dark);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        /* Loader */
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .loader-wrapper.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader {
+            text-align: center;
+            color: var(--white);
+        }
+
+        .loader-icon {
+            width: 80px;
+            height: 80px;
+            border: 4px solid rgba(255,255,255,0.2);
+            border-top-color: var(--white);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        .loader p {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: var(--white);
+            padding: 8px 0;
+            font-size: 0.85rem;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .top-bar a {
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .top-bar a:hover {
+            color: var(--accent);
+        }
+
+        .top-bar-right, .top-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .top-bar i {
+            margin-left: 5px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(20px);
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            transition: var(--transition);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--primary-dark);
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+        }
+
+        .logo-text h1 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .logo-text span {
+            font-size: 0.7rem;
+            color: var(--gray);
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: var(--light-bg);
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light)) !important;
+            color: var(--white) !important;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,119,182,0.4);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #F0F7FB 0%, #E0F0F8 50%, #D6ECF5 100%);
+            padding: 80px 0 60px;
+            position: relative;
+            overflow: hidden;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(0,180,216,0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(0,119,182,0.06) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-dots {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        .hero-dot {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--primary-light);
+            border-radius: 50%;
+        }
+
+        .hero-dot:nth-child(1) { top: 10%; left: 10%; }
+        .hero-dot:nth-child(2) { top: 20%; left: 80%; width: 8px; height: 8px; }
+        .hero-dot:nth-child(3) { top: 60%; left: 5%; width: 10px; height: 10px; }
+        .hero-dot:nth-child(4) { top: 80%; left: 90%; }
+        .hero-dot:nth-child(5) { top: 40%; left: 50%; width: 4px; height: 4px; }
+        .hero-dot:nth-child(6) { top: 70%; left: 30%; width: 5px; height: 5px; }
+
+        .hero .container {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0,119,182,0.1);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero-badge i {
+            animation: pulse-icon 2s infinite;
+        }
+
+        @keyframes pulse-icon {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .hero-content h2 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--primary-dark);
+            line-height: 1.4;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h2 span {
+            color: var(--primary-light);
+            position: relative;
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            color: var(--gray);
+            margin-bottom: 35px;
+            line-height: 2;
+            max-width: 500px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            box-shadow: 0 4px 20px rgba(0,119,182,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0,119,182,0.4);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: var(--white);
+            box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(37,211,102,0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-num {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .hero-stat-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            max-height: 550px;
+            object-fit: contain;
+            filter: drop-shadow(0 20px 60px rgba(0,119,182,0.15));
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .hero-image-bg {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0,180,216,0.15), transparent);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-light {
+            background: var(--light-bg);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0,119,182,0.1);
+            color: var(--primary);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            font-size: 1.05rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Why Choose Us */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(0,119,182,0.1), rgba(0,180,216,0.1));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-icon {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            transform: scale(1.1);
+        }
+
+        .feature-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .service-img {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-img img {
+            transform: scale(1.08);
+        }
+
+        .service-img-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.3));
+        }
+
+        .service-no-img {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: rgba(255,255,255,0.3);
+        }
+
+        .service-body {
+            padding: 25px;
+        }
+
+        .service-body h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .service-body p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .service-body .btn {
+            width: 100%;
+            justify-content: center;
+            padding: 12px;
+            font-size: 0.95rem;
+        }
+
+        /* Service Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: var(--radius);
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 35px;
+            position: relative;
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--light-bg);
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            color: var(--gray);
+        }
+
+        .modal-close:hover {
+            background: #fee;
+            color: #e74c3c;
+        }
+
+        .modal h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+
+        .modal p {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--gray-light);
+            border-radius: 12px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            background: var(--light-bg);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--white);
+            box-shadow: 0 0 0 4px rgba(0,119,182,0.1);
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            padding: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-card {
+            text-align: center;
+            color: var(--white);
+        }
+
+        .stat-icon {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 900;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        /* Trust Section */
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .trust-card {
+            text-align: center;
+            padding: 30px 20px;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .trust-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .trust-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .trust-card h4 {
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .trust-card p {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .team-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .team-avatar {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .team-info {
+            padding: 20px;
+        }
+
+        .team-info h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .team-info span {
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .team-info p {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-top: 8px;
+        }
+
+        /* Testimonials */
+        .testimonials-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .overall-rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--white);
+            padding: 15px 30px;
+            border-radius: 50px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .overall-rating .big-num {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary-dark);
+        }
+
+        .overall-rating .stars {
+            color: #F9A825;
+            font-size: 1.2rem;
+        }
+
+        .overall-rating .review-count {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .testimonials-slider {
+            display: flex;
+            gap: 25px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 20px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .testimonials-slider::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .testimonials-slider::-webkit-scrollbar-track {
+            background: var(--gray-light);
+            border-radius: 3px;
+        }
+
+        .testimonials-slider::-webkit-scrollbar-thumb {
+            background: var(--primary-light);
+            border-radius: 3px;
+        }
+
+        .testimonial-card {
+            min-width: 350px;
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            scroll-snap-align: start;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .testimonial-name h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .testimonial-name span {
+            font-size: 0.8rem;
+            color: var(--primary);
+        }
+
+        .testimonial-stars {
+            color: #F9A825;
+            margin-bottom: 12px;
+        }
+
+        .testimonial-text {
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.9;
+        }
+
+        .testimonial-text::before {
+            content: '"';
+            font-size: 2rem;
+            color: var(--primary-light);
+            font-weight: 900;
+            line-height: 0;
+            vertical-align: -10px;
+            margin-left: 5px;
+        }
+
+        /* FAQ */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--white);
+            border-radius: var(--radius);
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 20px 25px;
+            background: none;
+            border: none;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+            text-align: right;
+        }
+
+        .faq-question:hover {
+            color: var(--primary);
+        }
+
+        .faq-question i {
+            transition: var(--transition);
+            color: var(--primary);
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-answer-inner {
+            padding: 0 25px 20px;
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.9;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+        }
+
+        /* Success Stories */
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .story-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-right: 4px solid var(--primary);
+        }
+
+        .story-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .story-card h4 {
+            font-size: 1.05rem;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .story-card p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .story-card .story-result {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 15px;
+            background: rgba(37,211,102,0.1);
+            color: #128C7E;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Partners */
+        .partners-flex {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .partner-item {
+            background: var(--white);
+            padding: 20px 35px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .partner-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Coverage */
+        .coverage-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .coverage-tag {
+            background: var(--white);
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .coverage-tag:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Request Form */
+        .request-section {
+            background: linear-gradient(135deg, #F0F7FB, #E0F0F8);
+        }
+
+        .request-form-wrapper {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .contact-card {
+            text-align: center;
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .contact-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .contact-card h4 {
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .contact-card p, .contact-card a {
+            font-size: 0.9rem;
+            color: var(--gray);
+            text-decoration: none;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-about h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .footer-about p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            line-height: 1.8;
+        }
+
+        .footer-links h4 {
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-right: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
+        /* Floating WhatsApp */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .floating-whatsapp a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            border-radius: 50%;
+            color: var(--white);
+            font-size: 1.8rem;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+            transition: var(--transition);
+            animation: pulse-wa 2s infinite;
+        }
+
+        .floating-whatsapp a:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse-wa {
+            0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); }
+            70% { box-shadow: 0 0 0 15px rgba(37,211,102,0); }
+            100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+        }
+
+        .floating-label {
+            background: var(--white);
+            padding: 8px 15px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            white-space: nowrap;
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0,119,182,0.3);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 992px) {
+            .hero .container {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+
+            .hero-content p {
+                margin: 0 auto 35px;
+            }
+
+            .hero-content h2 {
+                font-size: 2.2rem;
+            }
+
+            .hero-btns {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-image img {
+                max-height: 350px;
+            }
+
+            .features-grid,
+            .stats-grid,
+            .trust-grid,
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .services-grid,
+            .stories-grid,
+            .contact-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 50px 0 40px;
+                min-height: auto;
+            }
+
+            .hero-content h2 {
+                font-size: 1.8rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .section {
+                padding: 50px 0;
+            }
+
+            .section-title h2 {
+                font-size: 1.7rem;
+            }
+
+            .features-grid,
+            .stats-grid,
+            .trust-grid,
+            .team-grid,
+            .services-grid,
+            .stories-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonial-card {
+                min-width: 300px;
+            }
+
+            .top-bar .container {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .top-bar-right {
+                display: none;
+            }
+
+            .request-form-wrapper {
+                padding: 25px;
+            }
+
+            .btn {
+                padding: 12px 24px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h2 {
+                font-size: 1.5rem;
+            }
+
+            .hero-stats {
+                gap: 15px;
+            }
+
+            .hero-stat-num {
+                font-size: 1.4rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .overall-rating {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loader -->
+    <div class="loader-wrapper" id="loader">
+        <div class="loader">
+            <div class="loader-icon"></div>
+            <p><i class="fas fa-heartbeat"></i> بيت الشفاء</p>
+        </div>
+    </div>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left">
+                <span><i class="fas fa-phone-alt"></i> <a href="tel:01025022937">01025022937</a></span>
+                <span><i class="fas fa-clock"></i> متاحين 24 ساعة - 7 أيام في الأسبوع</span>
+            </div>
+            <div class="top-bar-right">
+                <a href="https://wa.me/2001025022937" target="_blank"><i class="fab fa-whatsapp"></i> تواصل واتساب</a>
+                <span><i class="fas fa-map-marker-alt"></i> العجوزة - الجيزة</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <div class="logo-icon"><i class="fas fa-hospital"></i></div>
+                <div class="logo-text">
+                    <h1>بيت الشفاء</h1>
+                    <span>للخدمات الطبية والرعاية الصحية</span>
+                </div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero" class="active">الرئيسية</a></li>
+                <li><a href="#services">خدماتنا</a></li>
+                <li><a href="#testimonials">آراء العملاء</a></li>
+                <li><a href="#faq">الأسئلة الشائعة</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+                <li><a href="#request" class="nav-cta">اطلب الآن</a></li>
+            </ul>
+            <button class="mobile-toggle" onclick="toggleNav()"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+        <div class="hero-dots">
+            <div class="hero-dot"></div>
+            <div class="hero-dot"></div>
+            <div class="hero-dot"></div>
+            <div class="hero-dot"></div>
+            <div class="hero-dot"></div>
+            <div class="hero-dot"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    رعاية صحية موثوقة ومعتمدة
+                </div>
+                <h2>أفضل <span>رعاية صحية منزلية</span> في مصر</h2>
+                <p>نقدم مختلف خدمات الرعاية الطبية والصحية بالمنزل بأعلى مستوى من الجودة والكفاءة. فريقنا من المتخصصين جاهز لخدمتكم على مدار الساعة.</p>
+                <div class="hero-btns">
+                    <a href="#request" class="btn btn-primary">
+                        <i class="fas fa-clipboard-list"></i> اطلب الخدمة الآن
+                    </a>
+                    <a href="https://wa.me/2001025022937?text=مرحباً، أريد الاستفسار عن خدمات بيت الشفاء" target="_blank" class="btn btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i> تواصل عبر واتساب
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-num">500+</div>
+                        <div class="hero-stat-label">عميل سعيد</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-num">1500+</div>
+                        <div class="hero-stat-label">خدمة مكتملة</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-num">50+</div>
+                        <div class="hero-stat-label">متخصص</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-num">24/7</div>
+                        <div class="hero-stat-label">خدمة متوفرة</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-bg"></div>
+                <img src="https://i.postimg.cc/PrXtj69K/1000022199-removebg-preview.png" alt="بيت الشفاء للرعاية الصحية المنزلية">
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section" id="why-us">
+        <div class="container">
+            <div class="section-title fade-in">
+                <div class="badge"><i class="fas fa-star"></i> مميزاتنا</div>
+                <h2>لماذا تختار بيت الشفاء؟</h2>
+                <p>نوفر لكم أفضل خدمات الرعاية الصحية المنزلية بمعايير عالمية</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>سرعة الوصول</h3>
+                    <p>نصل إليكم في أسرع وقت ممكن أينما كنتم في جميع المحافظات</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-user-md"></i></div>
+                    <h3>فريق طبي محترف</h3>
+                    <p>فريقنا مكون من أطباء وممرضين ومتخصصين ذوي خبرة عالية</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-tags"></i></div>
+                    <h3>أسعار مناسبة</h3>
+                    <p>نقدم خدماتنا بأسعار تنافسية ومناسبة لجميع الفئات</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                    <h3>خدمة 24 ساعة</h3>
+                    <p>متاحون لخدمتكم على مدار الساعة طوال أيام الأسبوع</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section section-light" id="services">
+        <div class="container">
+            <div class="section-title fade-in">
+                <div class="badge"><i class="fas fa-stethoscope"></i> خدماتنا</div>
+                <h2>خدماتنا المتميزة</h2>
+                <p>نوفر لكم مجموعة شاملة من خدمات الرعاية الصحية والمنزلية</p>
+            </div>
+            <div class="services-grid">
+
+                <!-- Service 1 -->
+                <div class="service-card fade-in">
+                    <div class="service-img">
+                        <img src="https://i.postimg.cc/pXCGJ612/534d9ff0b5def59f7c25740193b1b14f.jpg" alt="خدمة التمريض المنزلي" loading="lazy">
+                        <div class="service-img-overlay"></div>
+                    </div>
+                    <div class="service-body">
+                        <h3><i class="fas fa-syringe" style="color:var(--primary);margin-left:8px;"></i>خدمة التمريض المنزلي</h3>
+                        <p>نوفر خدمات تمريض منزلي متكاملة للحالات المرضية وكبار السن بعد العمليات أو أثناء العلاج.</p>
+                        <button class="btn btn-primary" onclick="openModal('خدمة التمريض المنزلي')">
+                            <i class="fas fa-clipboard-check"></i> اطلب الخدمة الآن
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card fade-in">
+                    <div class="service-img">
+                        <img src="https://i.postimg.cc/FzDy32sF/f15e42dec5d8213b42e2c06cd3a7766f.jpg" alt="خدمة مساعدة التمريض" loading="lazy">
+                        <div class="service-img-overlay"></div>
+                    </div>
+                    <div class="service-body">
+                        <h3><i class="fas fa-hands-helping" style="color:var(--primary);margin-left:8px;"></i>خدمة مساعدة التمريض</h3>
+                        <p>نوفر مساعدين ومساعدات تمريض مدربين لمتابعة الحالات اليومية وتقديم الدعم الكامل.</p>
+                        <button class="btn btn-primary" onclick="openModal('خدمة مساعدة التمريض')">
+                            <i class="fas fa-clipboard-check"></i> اطلب الخدمة الآن
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card fade-in">
+                    <div class="service-img">
+                        <img src="https://i.postimg.cc/SK6zcwDf/5e3ff3e1bbced8e511c219d7dac3a0d4.jpg" alt="خدمة الجليسة والجليس" loading="lazy">
+                        <div class="service-img-overlay"></div>
+                    </div>
+                    <div class="service-body">
+                        <h3><i class="fas fa-hand-holding-heart" style="color:var(--primary);margin-left:8px;"></i>خدمة الجليسة والجليس</h3>
+                        <p>نوفر جليسات وجلساء لرعاية المرضى وكبار السن داخل المنزل.</p>
+                        <button class="btn btn-primary" onclick="openModal('خدمة الجليسة والجليس')">
+                            <i class="fas fa-clipboard-check"></i> اطلب الخدمة الآن
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card fade-in">
+                    <div class="service-img">
+                        <img src="https://i.postimg.cc/MZFXf6zc/972d340bb03c9b8d0b34b57ab77212f9.jpg" alt="خدمة البيبي سيتر" loading="lazy">
+                        <div class="service-img-overlay"></div>
+                    </div>
+                    <div class="service-body">
+                        <h3><i class="fas fa-baby" style="color:var(--primary);margin-left:8px;"></i>خدمة البيبي سيتر</h3>
+                        <p>نوفر بيبي سيتر محترفة لرعاية الأطفال والاهتمام الكامل بهم.</p>
+                        <button class="btn btn-primary" onclick="openModal('خدمة البيبي سيتر')">
+                            <i class="fas fa-clipboard-check"></i> اطلب الخدمة الآن
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card fade-in">
+                    <div class="service-img">
+                        <img src="https://i.postimg.cc/RCk6bSy1/26a665912782474adf28237dee5d0422.jpg" alt="خدمة النظافة المنزلية" loading="lazy">
+                        <div class="service-img-overlay"></div>
+                    </div>
+                    <div class="service-body">
+                        <h3><i class="fas fa-broom" style="color:var(--primary);margin-left:8px;"></i>خدمة النظافة المنزلية</h3>
+                        <p>نوفر خدمات تنظيف شاملة للمنازل بأعلى جودة.</p>
+                        <button class="btn btn-primary" onclick="openModal('خدمة النظافة المنزلية')">
+                            <i class="fas fa-clipboard-check"></i> اطلب الخدمة الآن
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card fade-in">
+                    <div class="service-img">
+                        <img src="https://i.postimg.cc/bvrwwW4y/0ae275ce79aedc5a1037a3dcb3ddcf68.jpg" alt="خدمة رعاية المسنين" loading="lazy">
+                        <div class="service-img-overlay"></div>
+                    </div>
+                    <div class="service-body">
+                        <h3><i class="fas fa-user-nurse" style="color:var(--primary);margin-left:8px;"></i>خدمة رعاية المسنين</h3>
+                        <p>نوفر رعاية صحية ونفسية متكاملة لكبار السن داخل المنزل.</p>
+                        <button class="btn btn-primary" onclick="openModal('خدمة رعاية المسنين')">
+                            <i class="fas fa-clipboard-check"></i> اطلب الخدمة الآن
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Service 7 -->
+                <div class="service-card fade-in">
+                    <div class="service-img">
+                        <img src="https://i.postimg.cc/Y26MMtjf/6f6f935c6bf69cd5fa0020ec2dab6e71.jpg" alt="خدمة الطبخ المنزلي" loading="lazy">
+                        <div class="service-img-overlay"></div>
+                    </div>
+                    <div class="service-body">
+                        <h3><i class="fas fa-utensils" style="color:var(--primary);margin-left:8px;"></i>خدمة الطبخ المنزلي</h3>
+                        <p>نوفر طباخين وطباخات لإعداد وجبات منزلية صحية وطازجة.</p>
+                        <button class="btn btn-primary" onclick="openModal('خدمة الطبخ المنزلي')">
+                            <i class="fas fa-clipboard-check"></i> اطلب الخدمة الآن
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Service 8 -->
+                <div class="service-card fade-in">
+                    <div class="service-no-img"><i class="fas fa-ambulance"></i></div>
+                    <div class="service-body">
+                        <h3><i class="fas fa-ambulance" style="color:var(--primary);margin-left:8px;"></i>خدمة الإسعاف المنزلي</h3>
+                        <p>نوفر سيارات إسعاف مجهزة لنقل المرضى والحالات الطارئة بسرعة وأمان.</p>
+                        <button class="btn btn-primary" onclick="openModal('خدمة الإسعاف المنزلي')">
+                            <i class="fas fa-clipboard-check"></i> اطلب الخدمة الآن
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Service 9 -->
+                <div class="service-card fade-in">
+                    <div class="service-no-img"><i class="fas fa-walking"></i></div>
+                    <div class="service-body">
+                        <h3><i class="fas fa-walking" style="color:var(--primary);margin-left:8px;"></i>خدمة العلاج الطبيعي</h3>
+                        <p>نوفر جلسات علاج طبيعي منزلية للحالات المختلفة بعد العمليات أو الإصابات.</p>
+                        <button class="btn btn-primary" onclick="openModal('خدمة العلاج الطبيعي')">
+                            <i class="fas fa-clipboard-check"></i> اطلب الخدمة الآن
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Service 10 -->
+                <div class="service-card fade-in">
+                    <div class="service-no-img"><i class="fas fa-user-md"></i></div>
+                    <div class="service-body">
+                        <h3><i class="fas fa-user-md" style="color:var(--primary);margin-left:8px;"></i>دكاترة متعددة التخصصات</h3>
+                        <p>نوفر أطباء في مختلف التخصصات للكشف والمتابعة المنزلية.</p>
+                        <button class="btn btn-primary" onclick="openModal('خدمة الدكاترة متعددة التخصصات')">
+                            <i class="fas fa-clipboard-check"></i> اطلب الخدمة الآن
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Service 11 -->
+                <div class="service-card fade-in">
+                    <div class="service-no-img"><i class="fas fa-x-ray"></i></div>
+                    <div class="service-body">
+                        <h3><i class="fas fa-x-ray" style="color:var(--primary);margin-left:8px;"></i>خدمة الأشعة المنزلية</h3>
+                        <p>نوفر خدمات الأشعة المنزلية بأجهزة حديثة وطاقم متخصص.</p>
+                        <button class="btn btn-primary" onclick="openModal('خدمة الأشعة المنزلية')">
+                            <i class="fas fa-clipboard-check"></i> اطلب الخدمة الآن
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Modal -->
+    <div class="modal-overlay" id="serviceModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            <h3 id="modalTitle">طلب خدمة</h3>
+            <p>يرجى ملء البيانات التالية وسنتواصل معكم فوراً</p>
+            <form id="serviceForm" onsubmit="submitServiceForm(event)">
+                <input type="hidden" id="modalServiceName">
+                <div class="form-group">
+                    <label>الاسم بالكامل</label>
+                    <input type="text" id="modalName" placeholder="أدخل اسمك الكامل" required>
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف</label>
+                    <input type="tel" id="modalPhone" placeholder="أدخل رقم هاتفك" required>
+                </div>
+                <div class="form-group">
+                    <label>العنوان</label>
+                    <input type="text" id="modalAddress" placeholder="أدخل عنوانك بالتفصيل" required>
+                </div>
+                <div class="form-group">
+                    <label>تفاصيل الحالة</label>
+                    <textarea id="modalDetails" placeholder="اكتب تفاصيل الحالة أو أي ملاحظات"></textarea>
+                </div>
+                <button type="submit" class="btn btn-whatsapp" style="width:100%;justify-content:center;">
+                    <i class="fab fa-whatsapp"></i> إرسال عبر واتساب
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card fade-in">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-number" data-target="500">0</div>
+                    <div class="stat-label">عميل يثق بنا</div>
+                </div>
+                <div class="stat-card fade-in">
+                    <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="stat-number" data-target="1500">0</div>
+                    <div class="stat-label">خدمة مكتملة</div>
+                </div>
+                <div class="stat-card fade-in">
+                    <div class="stat-icon"><i class="fas fa-user-nurse"></i></div>
+                    <div class="stat-number" data-target="50">0</div>
+                    <div class="stat-label">متخصص في الرعاية</div>
+                </div>
+                <div class="stat-card fade-in">
+                    <div class="stat-icon"><i class="fas fa-headset"></i></div>
+                    <div class="stat-number" data-target="24">0</div>
+                    <div class="stat-label">ساعة خدمة يومياً</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="section" id="trust">
+        <div class="container">
+            <div class="section-title fade-in">
+                <div class="badge"><i class="fas fa-shield-alt"></i> ثقة عملائنا</div>
+                <h2>لماذا يثق العملاء بنا؟</h2>
+                <p>نلتزم بأعلى معايير الجودة والمهنية في كل خدمة نقدمها</p>
+            </div>
+            <div class="trust-grid">
+                <div class="trust-card fade-in">
+                    <i class="fas fa-rocket"></i>
+                    <h4>خدمة سريعة</h4>
+                    <p>نصل إليكم في أسرع وقت لتقديم الخدمة المطلوبة</p>
+                </div>
+                <div class="trust-card fade-in">
+                    <i class="fas fa-medal"></i>
+                    <h4>فريق محترف</h4>
+                    <p>جميع أفراد فريقنا مدربون ومعتمدون ولديهم خبرة واسعة</p>
+                </div>
+                <div class="trust-card fade-in">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <h4>أسعار مناسبة</h4>
+                    <p>نقدم أفضل الخدمات بأسعار تنافسية تناسب الجميع</p>
+                </div>
+                <div class="trust-card fade-in">
+                    <i class="fas fa-comments"></i>
+                    <h4>استجابة فورية</h4>
+                    <p>نستجيب لطلباتكم واستفساراتكم فوراً على مدار الساعة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="section section-light" id="team">
+        <div class="container">
+            <div class="section-title fade-in">
+                <div class="badge"><i class="fas fa-user-md"></i> فريق العمل</div>
+                <h2>فريقنا المتخصص</h2>
+                <p>نخبة من الأطباء والممرضين ومقدمي الرعاية الصحية</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card fade-in">
+                    <div class="team-avatar"><i class="fas fa-user-md"></i></div>
+                    <div class="team-info">
+                        <h4>د. أحمد محمد</h4>
+                        <span>طبيب عام - مدير طبي</span>
+                        <p>خبرة أكثر من 15 عاماً في الرعاية الصحية المنزلية والطوارئ</p>
+                    </div>
+                </div>
+                <div class="team-card fade-in">
+                    <div class="team-avatar"><i class="fas fa-user-nurse"></i></div>
+                    <div class="team-info">
+                        <h4>أ. سارة أحمد</h4>
+                        <span>رئيسة قسم التمريض</span>
+                        <p>متخصصة في التمريض المنزلي ورعاية الحالات الحرجة وكبار السن</p>
+                    </div>
+                </div>
+                <div class="team-card fade-in">
+                    <div class="team-avatar"><i class="fas fa-hands-helping"></i></div>
+                    <div class="team-info">
+                        <h4>أ. محمد علي</h4>
+                        <span>مشرف خدمات الرعاية</span>
+                        <p>متخصص في إدارة وتنسيق خدمات الرعاية المنزلية الشاملة</p>
+                    </div>
+                </div>
+                <div class="team-card fade-in">
+                    <div class="team-avatar"><i class="fas fa-heartbeat"></i></div>
+                    <div class="team-info">
+                        <h4>د. فاطمة حسن</h4>
+                        <span>أخصائية علاج طبيعي</span>
+                        <p>خبرة واسعة في جلسات العلاج الطبيعي المنزلي وإعادة التأهيل</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section" id="testimonials">
+        <div class="container">
+            <div class="section-title fade-in">
+                <div class="badge"><i class="fas fa-comments"></i> آراء العملاء</div>
+                <h2>ماذا يقول عملاؤنا عنا؟</h2>
+                <p>نفتخر بثقة أكثر من 500 عميل في خدماتنا</p>
+            </div>
+            <div class="testimonials-header fade-in">
+                <div class="overall-rating">
+                    <div class="big-num">4.9</div>
+                    <div>
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <div class="review-count">من 5 - بناءً على تقييم أكثر من 500 عميل</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonials-slider">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">أ</div>
+                        <div class="testimonial-name">
+                            <h4>أحمد سعيد</h4>
+                            <span>خدمة التمريض المنزلي</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonial-text">خدمة ممتازة جداً، الممرضة كانت محترفة ومتعاونة جداً مع والدتي بعد العملية. أنصح الجميع بالتعامل مع بيت الشفاء، فريق عمل رائع ومحترم.</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">ف</div>
+                        <div class="testimonial-name">
+                            <h4>فاطمة محمود</h4>
+                            <span>خدمة رعاية المسنين</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonial-text">جدتي كانت محتاجة رعاية خاصة وبيت الشفاء وفروا لنا جليسة ممتازة، اهتمامها بجدتي كان رائع وأحسست بالأمان الكامل على صحتها.</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">م</div>
+                        <div class="testimonial-name">
+                            <h4>محمد عبد الرحمن</h4>
+                            <span>خدمة العلاج الطبيعي</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="testimonial-text">بعد عملية الركبة كنت محتاج علاج طبيعي في البيت، الأخصائي كان ممتاز جداً وملتزم بالمواعيد وحالتي تحسنت بشكل ملحوظ في وقت قصير.</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">ن</div>
+                        <div class="testimonial-name">
+                            <h4>نور الدين حسن</h4>
+                            <span>خدمة البيبي سيتر</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonial-text">البيبي سيتر اللي وفروها لنا كانت ممتازة، محترفة ومحبوبة من الأطفال. ارتاحت أنا وزوجتي كتير وبقينا نعتمد عليها بشكل دائم.</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">س</div>
+                        <div class="testimonial-name">
+                            <h4>سمر إبراهيم</h4>
+                            <span>خدمة النظافة المنزلية</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonial-text">خدمة النظافة كانت فوق الممتازة، البيت بقى لامع ونظيف. الفريق كان ملتزم ومحترف جداً وسريع في الشغل. هطلبهم تاني أكيد.</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">خ</div>
+                        <div class="testimonial-name">
+                            <h4>خالد عمر</h4>
+                            <span>خدمة الإسعاف المنزلي</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonial-text">والدي كان محتاج نقل بسيارة إسعاف مجهزة، اتصلت ببيت الشفاء ووصلوا في وقت قياسي. السيارة كانت مجهزة والطاقم كان محترف جداً.</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">ه</div>
+                        <div class="testimonial-name">
+                            <h4>هدى مصطفى</h4>
+                            <span>خدمة مساعدة التمريض</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="testimonial-text">أمي كانت محتاجة مساعدة تمريض يومية، المساعدة اللي وفروها كانت ممتازة ومدربة بشكل كويس جداً. شكراً بيت الشفاء على الخدمة الرائعة.</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">ع</div>
+                        <div class="testimonial-name">
+                            <h4>عمرو فتحي</h4>
+                            <span>خدمة الطبخ المنزلي</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonial-text">طلبت خدمة الطبخ المنزلي لأمي المريضة اللي محتاجة أكل صحي، الطباخة كانت ممتازة والأكل كان نظيف وصحي ولذيذ جداً. شكراً ليكم.</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">ر</div>
+                        <div class="testimonial-name">
+                            <h4>رانيا كمال</h4>
+                            <span>خدمة الأشعة المنزلية</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonial-text">عملوا أشعة لوالدي في البيت من غير ما يتعب نفسه بالنزول. الأجهزة كانت حديثة والطاقم كان محترف ومحترم. خدمة ممتازة فعلاً.</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">ي</div>
+                        <div class="testimonial-name">
+                            <h4>ياسمين طارق</h4>
+                            <span>خدمة الجليسة والجليس</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonial-text">الجليسة اللي وفروها لجدي كانت إنسانة محترمة جداً وصبورة ومحبة. جدي اتعلق بيها جداً. شكراً بيت الشفاء على الاختيار الممتاز.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories -->
+    <section class="section section-light">
+        <div class="container">
+            <div class="section-title fade-in">
+                <div class="badge"><i class="fas fa-trophy"></i> قصص نجاح</div>
+                <h2>من قصص نجاحنا</h2>
+                <p>حالات حقيقية تمكنا من مساعدتها وتقديم الرعاية المطلوبة</p>
+            </div>
+            <div class="stories-grid">
+                <div class="story-card fade-in">
+                    <h4><i class="fas fa-heart" style="color:var(--primary);margin-left:8px;"></i>حالة والد أحمد - بعد عملية قلب مفتوح</h4>
+                    <p>تم توفير تمريض منزلي على مدار 24 ساعة لمتابعة حالة المريض بعد عملية القلب المفتوح، والحمد لله الحالة تحسنت بشكل كبير خلال شهرين.</p>
+                    <div class="story-result"><i class="fas fa-check-circle"></i> تعافي كامل بنجاح</div>
+                </div>
+                <div class="story-card fade-in">
+                    <h4><i class="fas fa-walking" style="color:var(--primary);margin-left:8px;"></i>حالة الحاجة فاطمة - كسر في الفخذ</h4>
+                    <p>تم توفير جلسات علاج طبيعي منزلية يومية بعد عملية تثبيت كسر الفخذ، واستطاعت المشي مرة أخرى بعد 3 أشهر من العلاج المنزلي.</p>
+                    <div class="story-result"><i class="fas fa-check-circle"></i> عودة للمشي الطبيعي</div>
+                </div>
+                <div class="story-card fade-in">
+                    <h4><i class="fas fa-baby" style="color:var(--primary);margin-left:8px;"></i>عائلة محمد - رعاية توأم حديثي الولادة</h4>
+                    <p>تم توفير بيبي سيتر متخصصة لرعاية التوأم ومساعدة الأم في الفترة الأولى بعد الولادة، مما ساعد الأسرة بالكامل على الاستقرار.</p>
+                    <div class="story-result"><i class="fas fa-check-circle"></i> أسرة سعيدة ومستقرة</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+        <div class="container">
+            <div class="section-title fade-in">
+                <div class="badge"><i class="fas fa-question-circle"></i> أسئلة شائعة</div>
+                <h2>الأسئلة الشائعة</h2>
+                <p>إجابات على أكثر الأسئلة التي يطرحها عملاؤنا</p>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item fade-in">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        ما هي المناطق التي تغطيها خدماتكم؟
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">نغطي جميع محافظات مصر بما فيها القاهرة، الجيزة، الإسكندرية، وجميع محافظات الوجه البحري والقبلي. فريقنا متواجد في كل مكان لخدمتكم.</div>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        هل الخدمة متوفرة على مدار الساعة؟
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">نعم، خدماتنا متوفرة 24 ساعة في اليوم، 7 أيام في الأسبوع. يمكنكم التواصل معنا في أي وقت وسنكون جاهزين لخدمتكم.</div>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        كيف يتم اختيار الكادر الطبي والتمريضي؟
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">يتم اختيار جميع أفراد الفريق بعناية شديدة من خلال مقابلات شخصية، والتحقق من الشهادات والخبرات، وإجراء تدريبات مكثفة قبل البدء في العمل.</div>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        ما هي أسعار الخدمات؟
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">تختلف الأسعار حسب نوع الخدمة ومدتها ومتطلبات الحالة. نقدم أسعاراً تنافسية ومناسبة لجميع الفئات. تواصل معنا للحصول على عرض سعر مخصص لحالتك.</div>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        هل يمكن تغيير الممرض أو مقدم الخدمة إذا لم أكن راضياً؟
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">بالتأكيد، رضا العميل هو أولويتنا الأولى. إذا لم تكن راضياً عن مقدم الخدمة لأي سبب، يمكنك طلب التغيير وسنوفر لك بديلاً مناسباً فوراً.</div>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        كم يستغرق الوقت للوصول بعد طلب الخدمة؟
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">نحرص على الوصول في أسرع وقت ممكن. في الحالات الطارئة يتم الوصول خلال ساعة إلى ساعتين. وللخدمات المجدولة يتم تحديد الموعد المناسب لكم.</div>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        هل تقدمون خدمات لفترات طويلة؟
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">نعم، نوفر خدمات لفترات قصيرة وطويلة حسب احتياجاتكم. سواء كنتم تحتاجون خدمة ليوم واحد أو لعدة أشهر، نحن جاهزون لخدمتكم.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners -->
+    <section class="section section-light">
+        <div class="container">
+            <div class="section-title fade-in">
+                <div class="badge"><i class="fas fa-handshake"></i> شركاء النجاح</div>
+                <h2>شركاؤنا وجهات التعاون</h2>
+                <p>نتعاون مع أفضل الجهات الطبية والصحية لتقديم خدمة متميزة</p>
+            </div>
+            <div class="partners-flex fade-in">
+                <div class="partner-item"><i class="fas fa-hospital" style="margin-left:8px;"></i>مستشفى القلب</div>
+                <div class="partner-item"><i class="fas fa-clinic-medical" style="margin-left:8px;"></i>عيادات الشفاء</div>
+                <div class="partner-item"><i class="fas fa-pills" style="margin-left:8px;"></i>صيدليات الرعاية</div>
+                <div class="partner-item"><i class="fas fa-ambulance" style="margin-left:8px;"></i>خدمات الإسعاف المتكاملة</div>
+                <div class="partner-item"><i class="fas fa-x-ray" style="margin-left:8px;"></i>مراكز الأشعة الحديثة</div>
+                <div class="partner-item"><i class="fas fa-flask" style="margin-left:8px;"></i>معامل التحاليل الطبية</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coverage -->
+    <section class="section" id="coverage">
+        <div class="container">
+            <div class="section-title fade-in">
+                <div class="badge"><i class="fas fa-map-marked-alt"></i> تغطية شاملة</div>
+                <h2>نغطي جميع محافظات مصر</h2>
+                <p>خدماتنا متاحة في كل مكان لتوفير الرعاية الصحية لكم أينما كنتم</p>
+            </div>
+            <div class="coverage-grid fade-in">
+                <span class="coverage-tag">القاهرة</span>
+                <span class="coverage-tag">الجيزة</span>
+                <span class="coverage-tag">الإسكندرية</span>
+                <span class="coverage-tag">القليوبية</span>
+                <span class="coverage-tag">الشرقية</span>
+                <span class="coverage-tag">الغربية</span>
+                <span class="coverage-tag">المنوفية</span>
+                <span class="coverage-tag">الدقهلية</span>
+                <span class="coverage-tag">البحيرة</span>
+                <span class="coverage-tag">كفر الشيخ</span>
+                <span class="coverage-tag">الفيوم</span>
+                <span class="coverage-tag">بني سويف</span>
+                <span class="coverage-tag">المنيا</span>
+                <span class="coverage-tag">أسيوط</span>
+                <span class="coverage-tag">سوهاج</span>
+                <span class="coverage-tag">قنا</span>
+                <span class="coverage-tag">الأقصر</span>
+                <span class="coverage-tag">أسوان</span>
+                <span class="coverage-tag">الإسماعيلية</span>
+                <span class="coverage-tag">السويس</span>
+                <span class="coverage-tag">بورسعيد</span>
+                <span class="coverage-tag">دمياط</span>
+                <span class="coverage-tag">البحر الأحمر</span>
+                <span class="coverage-tag">شمال سيناء</span>
+                <span class="coverage-tag">جنوب سيناء</span>
+                <span class="coverage-tag">مطروح</span>
+                <span class="coverage-tag">الوادي الجديد</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Request Form -->
+    <section class="section request-section" id="request">
+        <div class="container">
+            <div class="section-title fade-in">
+                <div class="badge"><i class="fas fa-paper-plane"></i> اطلب الآن</div>
+                <h2>اطلب خدمتك الآن</h2>
+                <p>املأ البيانات التالية وسنتواصل معك فوراً</p>
+            </div>
+            <div class="request-form-wrapper fade-in">
+                <form id="requestForm" onsubmit="submitRequestForm(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-user" style="color:var(--primary);margin-left:5px;"></i>الاسم بالكامل</label>
+                            <input type="text" id="reqName" placeholder="أدخل اسمك الكامل" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-phone" style="color:var(--primary);margin-left:5px;"></i>رقم الهاتف</label>
+                            <input type="tel" id="reqPhone" placeholder="أدخل رقم هاتفك" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-map-marker-alt" style="color:var(--primary);margin-left:5px;"></i>العنوان</label>
+                        <input type="text" id="reqAddress" placeholder="أدخل عنوانك بالتفصيل" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-concierge-bell" style="color:var(--primary);margin-left:5px;"></i>نوع الخدمة المطلوبة</label>
+                            <select id="reqService" required>
+                                <option value="">اختر الخدمة</option>
+                                <option value="خدمة التمريض المنزلي">خدمة التمريض المنزلي</option>
+                                <option value="خدمة مساعدة التمريض">خدمة مساعدة التمريض</option>
+                                <option value="خدمة الجليسة والجليس">خدمة الجليسة والجليس</option>
+                                <option value="خدمة البيبي سيتر">خدمة البيبي سيتر</option>
+                                <option value="خدمة النظافة المنزلية">خدمة النظافة المنزلية</option>
+                                <option value="خدمة رعاية المسنين">خدمة رعاية المسنين</option>
+                                <option value="خدمة الطبخ المنزلي">خدمة الطبخ المنزلي</option>
+                                <option value="خدمة الإسعاف المنزلي">خدمة الإسعاف المنزلي</option>
+                                <option value="خدمة العلاج الطبيعي">خدمة العلاج الطبيعي</option>
+                                <option value="خدمة الدكاترة متعددة التخصصات">خدمة الدكاترة متعددة التخصصات</option>
+                                <option value="خدمة الأشعة المنزلية">خدمة الأشعة المنزلية</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-clock" style="color:var(--primary);margin-left:5px;"></i>عدد الساعات أو الأيام</label>
+                            <input type="text" id="reqDuration" placeholder="مثال: 8 ساعات أو 3 أيام">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar-alt" style="color:var(--primary);margin-left:5px;"></i>تاريخ بداية الخدمة</label>
+                        <input type="date" id="reqDate">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-sticky-note" style="color:var(--primary);margin-left:5px;"></i>ملاحظات إضافية</label>
+                        <textarea id="reqNotes" placeholder="اكتب أي تفاصيل أو ملاحظات إضافية عن الحالة"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-whatsapp" style="width:100%;justify-content:center;font-size:1.1rem;padding:16px;">
+                        <i class="fab fa-whatsapp"></i> إرسال الطلب عبر واتساب
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-title fade-in">
+                <div class="badge"><i class="fas fa-envelope"></i> تواصل معنا</div>
+                <h2>معلومات التواصل</h2>
+                <p>نحن هنا لخدمتكم، تواصلوا معنا في أي وقت</p>
+            </div>
+            <div class="contact-grid fade-in">
+                <div class="contact-card">
+                    <i class="fas fa-phone-alt"></i>
+                    <h4>اتصل بنا</h4>
+                    <a href="tel:01025022937">01025022937</a>
+                </div>
+                <div class="contact-card">
+                    <i class="fab fa-whatsapp"></i>
+                    <h4>واتساب</h4>
+                    <a href="https://wa.me/2001025022937" target="_blank">01025022937</a>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h4>العنوان</h4>
+                    <p>العجوزة - شارع القصاصين - متفرع من ميدان الكيت كات - خلف معهد القلب</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3><i class="fas fa-hospital" style="margin-left:10px;"></i>بيت الشفاء</h3>
+                    <p>بيت الشفاء للخدمات الطبية والرعاية الصحية - نقدم أفضل خدمات الرعاية الصحية المنزلية في مصر. فريقنا من المتخصصين جاهز لخدمتكم على مدار الساعة في جميع المحافظات.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>خدماتنا</h4>
+                    <ul>
+                        <li><a href="#services">التمريض المنزلي</a></li>
+                        <li><a href="#services">مساعدة التمريض</a></li>
+                        <li><a href="#services">الجليسة والجليس</a></li>
+                        <li><a href="#services">البيبي سيتر</a></li>
+                        <li><a href="#services">رعاية المسنين</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>خدمات أخرى</h4>
+                    <ul>
+                        <li><a href="#services">النظافة المنزلية</a></li>
+                        <li><a href="#services">الطبخ المنزلي</a></li>
+                        <li><a href="#services">الإسعاف المنزلي</a></li>
+                        <li><a href="#services">العلاج الطبيعي</a></li>
+                        <li><a href="#services">الأشعة المنزلية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#hero">الرئيسية</a></li>
+                        <li><a href="#why-us">لماذا نحن</a></li>
+                        <li><a href="#testimonials">آراء العملاء</a></li>
+                        <li><a href="#faq">الأسئلة الشائعة</a></li>
+                        <li><a href="#contact">تواصل معنا</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة &copy; 2025 - بيت الشفاء للخدمات الطبية والرعاية الصحية</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <div class="floating-whatsapp">
+        <div class="floating-label">تواصل معنا الآن</div>
+        <a href="https://wa.me/2001025022937?text=مرحباً، أريد الاستفسار عن خدمات بيت الشفاء" target="_blank" aria-label="تواصل واتساب">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Loader
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1500);
+        });
+
+        // Mobile Nav Toggle
+        function toggleNav() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Close nav on link click
+        document.querySelectorAll('.nav-links a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // Back to Top
+        window.addEventListener('scroll', function() {
+            var btn = document.getElementById('backToTop');
+            if (window.scrollY > 500) {
+                btn.classList.add('visible');
+            } else {
+                btn.classList.remove('visible');
+            }
+        });
+
+        // Fade In on Scroll
+        function handleScrollAnimations() {
+            var elements = document.querySelectorAll('.fade-in');
+            elements.forEach(function(el) {
+                var rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 80) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', handleScrollAnimations);
+        window.addEventListener('load', handleScrollAnimations);
+
+        // Counter Animation
+        var countersStarted = false;
+        function startCounters() {
+            if (countersStarted) return;
+            var statsSection = document.querySelector('.stats-section');
+            if (!statsSection) return;
+            var rect = statsSection.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 100) {
+                countersStarted = true;
+                document.querySelectorAll('.stat-number').forEach(function(counter) {
+                    var target = parseInt(counter.getAttribute('data-target'));
+                    var current = 0;
+                    var increment = Math.ceil(target / 60);
+                    var timer = setInterval(function() {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        counter.textContent = current + '+';
+                    }, 30);
+                });
+            }
+        }
+        window.addEventListener('scroll', startCounters);
+
+        // Service Modal
+        function openModal(serviceName) {
+            document.getElementById('modalServiceName').value = serviceName;
+            document.getElementById('modalTitle').textContent = 'طلب ' + serviceName;
+            document.getElementById('serviceModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('serviceModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('serviceModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        function submitServiceForm(e) {
+            e.preventDefault();
+            var service = document.getElementById('modalServiceName').value;
+            var name = document.getElementById('modalName').value;
+            var phone = document.getElementById('modalPhone').value;
+            var address = document.getElementById('modalAddress').value;
+            var details = document.getElementById('modalDetails').value;
+
+            var message = '🏥 *طلب خدمة من بيت الشفاء*\n\n';
+            message += '📋 *الخدمة:* ' + service + '\n';
+            message += '👤 *الاسم:* ' + name + '\n';
+            message += '📱 *الهاتف:* ' + phone + '\n';
+            message += '📍 *العنوان:* ' + address + '\n';
+            if (details) message += '📝 *تفاصيل الحالة:* ' + details + '\n';
+
+            var url = 'https://wa.me/2001025022937?text=' + encodeURIComponent(message);
+            window.open(url, '_blank');
+            closeModal();
+        }
+
+        // Main Request Form
+        function submitRequestForm(e) {
+            e.preventDefault();
+            var name = document.getElementById('reqName').value;
+            var phone = document.getElementById('reqPhone').value;
+            var address = document.getElementById('reqAddress').value;
+            var service = document.getElementById('reqService').value;
+            var duration = document.getElementById('reqDuration').value;
+            var date = document.getElementById('reqDate').value;
+            var notes = document.getElementById('reqNotes').value;
+
+            var message = '🏥 *طلب خدمة جديد من بيت الشفاء*\n\n';
+            message += '👤 *الاسم:* ' + name + '\n';
+            message += '📱 *الهاتف:* ' + phone + '\n';
+            message += '📍 *العنوان:* ' + address + '\n';
+            message += '📋 *الخدمة:* ' + service + '\n';
+            if (duration) message += '⏱ *المدة:* ' + duration + '\n';
+            if (date) message += '📅 *تاريخ البداية:* ' + date + '\n';
+            if (notes) message += '📝 *ملاحظات:* ' + notes + '\n';
+
+            var url = 'https://wa.me/2001025022937?text=' + encodeURIComponent(message);
+            window.open(url, '_blank');
+        }
+
+        // FAQ Toggle
+        function toggleFaq(btn) {
+            var item = btn.parentElement;
+            var wasActive = item.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(function(faq) {
+                faq.classList.remove('active');
+            });
+            if (!wasActive) {
+                item.classList.add('active');
+            }
+        }
+
+        // Active nav link on scroll
+        window.addEventListener('scroll', function() {
+            var sections = document.querySelectorAll('section[id]');
+            var scrollPos = window.scrollY + 200;
+            sections.forEach(function(section) {
+                var top = section.offsetTop;
+                var height = section.offsetHeight;
+                var id = section.getAttribute('id');
+                var link = document.querySelector('.nav-links a[href="#' + id + '"]');
+                if (link) {
+                    if (scrollPos >= top && scrollPos < top + height) {
+                        document.querySelectorAll('.nav-links a').forEach(function(a) { a.classList.remove('active'); });
+                        link.classList.add('active');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
